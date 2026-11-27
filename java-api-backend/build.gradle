@@ -20,15 +20,17 @@ jar {
 
 repositories {
     mavenCentral()
+    mavenLocal() // graft.pypi:python-scraping-service, fetched with the `mvn dependency:get` command from the README
 }
 
 
 dependencies {
-    compile("org.springframework.boot:spring-boot-starter-amqp")
+    compile("graft.pypi:python-scraping-service:1.0.0")
     compile("org.springframework.boot:spring-boot-starter-data-jpa")
     compile("org.springframework.boot:spring-boot-starter-data-rest")
     compile("org.springframework.boot:spring-boot-starter-logging")
     compile("postgresql:postgresql:9.1-901-1.jdbc4")
     compile("com.fasterxml.jackson.core:jackson-databind:2.6.0")
+    compile("javax.xml.bind:jaxb-api:2.3.1") // JDK 11+ (needed by the graft) no longer ships JAXB
     testCompile("org.springframework.boot:spring-boot-starter-test")
 }

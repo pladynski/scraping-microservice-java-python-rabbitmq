@@ -1,0 +1,6 @@
+[project]
+name = "python-scraping-service"
+version = "1.0.0"
+description = "python-scraping-service exposed with Graftcode (wraps the existing scraper.Scraper)"
+requires-python = ">=3.8"
+dependencies = ["sumy", "lxml", "lxml_html_clean", "nltk", "numpy", "requests"]

@@ -20,7 +20,7 @@ class Scraper:
         complete_url = url
         try:
             # get summary
-            print "Retrieving page summary of %s... " % url
+            print("Retrieving page summary of %s... " % url)
 
             parser = HtmlParser.from_url(complete_url, Tokenizer(LANGUAGE))
             stemmer = Stemmer(LANGUAGE)
@@ -30,10 +30,10 @@ class Scraper:
 
             url_summary = ''.join(str(sentence) for sentence in summarizer(parser.document, SENTENCES_COUNT))
 
-        except Exception, e:
-            url_summary = "Could not scrape summary. Reason: %s" % e.message
+        except Exception as e:
+            url_summary = "Could not scrape summary. Reason: %s" % e
 
-        print "Done: %s = %s" % (url, url_summary)
+        print("Done: %s = %s" % (url, url_summary))
 
         # create scraping result
         scraping_result = ScrapingResult()

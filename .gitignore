@@ -13,3 +13,5 @@ java-api-backend/build
 java-api-backend/.gradle
 java-api-backend/java-api-backend.iws
 *.log
+# Graftcode Gateway runtime cache
+.graftcode/
