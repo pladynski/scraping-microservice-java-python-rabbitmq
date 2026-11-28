@@ -13,5 +13,8 @@ java-api-backend/build
 java-api-backend/.gradle
 java-api-backend/java-api-backend.iws
 *.log
-# Graftcode Gateway runtime cache
+# Graftcode runtime files (gg cache, graft native binaries + error log) and the RabbitMQ plugin binary
 .graftcode/
+Binaries/
+_HypertubeNativeErrorLogger_*.txt
+libRabbitmqPlugin.so

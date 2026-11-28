@@ -1,9 +1,7 @@
 package scraper.api.amqp;
 
-import graft.pypi.python_scraping_service.GraftConfig;
 import graft.pypi.scraping_graft.ScraperService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.CompletableFuture;
@@ -14,12 +12,8 @@ public class TaskProducer
     @Autowired
     private ScrapingResultHandler scrapingResultHandler;
 
-    @Value("${scraper.graft.host}")
-    public void setScraperGraftHost(String host)
-    {
-        GraftConfig.host = host;
-    }
-
+    // Graftcode: the graft call is published to tasks.queue by the RabbitMQ plugin (graftcode-config.json)
+    // and the result comes back on the plugin's reply queue, instead of a separate scrapingresult.queue message.
     public void sendNewTask(TaskMessage taskMessage)
     {
         CompletableFuture.runAsync(() -> {

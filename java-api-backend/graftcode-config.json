@@ -1,0 +1,16 @@
+{
+  "configurations": {
+    "graft.pypi.python_scraping_service": {
+      "plugin": {
+        "name": "RabbitmqPlugin",
+        "host": "localhost",
+        "port": 5672,
+        "queue": "tasks.queue",
+        "user": "user",
+        "password": "password",
+        "vhost": "/",
+        "rpcTimeoutMs": 120000
+      }
+    }
+  }
+}
